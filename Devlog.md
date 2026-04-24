@@ -37,3 +37,16 @@ ExperimentRunner
     Program driver
 Tweet
     Should act as just a way to organize tweet attributes
+
+
+
+Entry 2:
+Experimented with environment setup to see if I couldn't just call the UCMLRepo API for the data.
+Apparently not, I've downloaded directly and included the reuters_health.txt file direct in the assignment repo.
+Currently working now on writing the skeletons for my classes and building those up.
+
+Starting with Tweet Class:
+Vars: Tweet_Id, Words
+Methods: get_words, init
+
+
