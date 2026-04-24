@@ -1,4 +1,5 @@
 import re
+import random
 class Tweet:
     # Stores tweet as unordered set of words for Jaccard Distance
     def __init__(self, tweet_id: str, words: set):
@@ -48,8 +49,21 @@ class DataPreprocessor:
             print(f"Error: The file '{self.file_path}' was not found.")
             
         return processed_tweets
-    
+
+   
 class KMeansClustering:
+    def __init__(self, k, tweets):
+        self.k = k
+        self.tweets = tweets[]
+        self.centroids = []
+        self.clusters = {} # The dict will store the centroid index
     
+    def jaccard_distance(self, set_a, set_b):
+        # Finds difference between two sets: 1 - (Intersect/Union)
+        intersection = len(set_a.intersection(set_b))
+        union = len(set_a.union(set_b))
+        if union == 0:
+            return 1.0
+        return 1.0 - (intersection/union)
 
 class ExperimentRunner:

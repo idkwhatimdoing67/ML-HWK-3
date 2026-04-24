@@ -58,4 +58,15 @@ Going to start the DataPreprocessor Class:
 Var: File_path
 Methods: init(string file_path), clean_text(text: str) -> set, get_processed_tweets -> list<Tweet>
 
+Entry 4:
+Got the preprocessing class done, moving to K-means:
+Var: int k, List tweets, List centroids, dict clusters
+Methods:
+init (Take init vars)
+jaccard_distance
+assign_clusters 
+update_centroids
+fit
+calc_sse
+
 
