@@ -50,3 +50,12 @@ Vars: Tweet_Id, Words
 Methods: get_words, init
 
 
+Entry 3:
+Got tweet class working and added the Regular Expression library for ease of working with urls.
+    (Hopefully working, it's built but not tested)
+
+Going to start the DataPreprocessor Class:
+Var: File_path
+Methods: init(string file_path), clean_text(text: str) -> set, get_processed_tweets -> list<Tweet>
+
+

@@ -1,13 +1,54 @@
+import re
 class Tweet:
+    # Stores tweet as unordered set of words for Jaccard Distance
     def __init__(self, tweet_id: str, words: set):
         self.tweet_id = tweet_id
         self.words = words
     
     def get_words(self) -> set:
         return self.words
+    
+    def __repr__(self):
+        # Added in for viewing cluster contents easily
+        return f"Tweet(ID: {self.tweet_id}, Word Count: {len(self.words)})"
+
 
 class DataPreprocessor:
+    # Will hand the preprocessing steps for the reuter_health data
+    def __init__(self, file_path):
+        self.file_path = file_path
+    
+    def clean_text(self, text):
+        text = re.sub(r'http\S+', '', text) # Remove urls
+        text = re.sub(r'@\w+', '', text) # Remove @ mentions
+        text = text.replace('#', '') # Remove # symbols
+        text = text.lower() # Lowercase conversion
+        return set(text.split()) # Returns a set
+    
+    def get_preprocessed_tweets(self):
+        # Read file and return list of Tweet objects
+        processed_tweets = []
+        
+        # Run file i/o in try/except block
+        try:
+            with open(self.file_path, 'r', encoding='utf-8', errors='ignore') as file:
+                for line in file:
+                    parts = line.strip().split('|', 2)
 
+                    if len(parts) == 3:
+                        tweet_id = parts[0]
+                        raw_text = parts[2]
+                        
+                        cleaned_words = self.clean_text(raw_text)
+                        
+                        #Adds tweet if there are words after cleaning process
+                        if cleaned_words:
+                            processed_tweets.append(Tweet(tweet_id, cleaned_words))
+        except FileNotFoundError:
+            print(f"Error: The file '{self.file_path}' was not found.")
+            
+        return processed_tweets
+    
 class KMeansClustering:
     
 
