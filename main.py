@@ -54,7 +54,7 @@ class DataPreprocessor:
 class KMeansClustering:
     def __init__(self, k, tweets):
         self.k = k
-        self.tweets = tweets[]
+        self.tweets = tweets
         self.centroids = []
         self.clusters = {} # The dict will store the centroid index
     
@@ -113,7 +113,7 @@ class KMeansClustering:
         # Loop for algorithm
         
         # Select initial centroids
-        self.centroid = random.sample(self.tweets, self.k)
+        self.centroids = random.sample(self.tweets, self.k)
         
         for _ in range(max_iterations):
             changed = self.assign_clusters() # assigns tweets to clusters
@@ -166,4 +166,36 @@ class ExperimentRunner:
             })
     
     def display_table(self):
+        # Prints results
+        print("\n" + "="*50)
+        print(f"{'Value of K':<12} | {'SSE':<10} | {'Size of each cluster'}")
+        print("-" * 50)
         
+        for res in self.results:
+            k = res['k']
+            sse = round(res['sse'], 4)
+            sizes = res['sizes']
+            
+            first_cluster = f"1: {sizes[1]} tweets"
+            print(f"{k:<12} | {sse:<10} | {first_cluster}")
+            
+            for cluster_num in range(2, k + 1):
+                print(f"{'':<12} | {'':<10} | {cluster_num}: {sizes[cluster_num]} tweets")
+            print("-" * 50)
+
+
+if __name__ == "__main__":
+    
+    file_path = "reuters_health.txt"
+    k_test_values = [5,10,15,20,25]
+    
+    print("Loading/Pre-processing")
+    prep = DataPreprocessor(file_path)
+    all_tweets = prep.get_preprocessed_tweets()
+    
+    if not all_tweets:
+        print("No tweets loaded")
+    else:
+        runner = ExperimentRunner(k_test_values, all_tweets)
+        runner.run_experiment()
+        runner.display_table()
