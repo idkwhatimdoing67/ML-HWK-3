@@ -82,5 +82,31 @@ class KMeansClustering:
             self.clusters = new_clusters
         
         return changed
+    
+    def update_centroids(self):
+        # Will find tweet in cluster with min distance to all others
+        new_centroids = []
+        for i in range(self.k):
+            cluster_tweets = self.clusters[i]
+            
+            if not cluster_tweets:
+                # If cluster empty we keep prev centroid
+                new_centroids.append(self.centroids[i])
+                continue
+            
+            # Initialize a min
+            best_tweet = cluster_tweets[0]
+            min_total_dist = float('inf')
 
+            for t1 in cluster_tweets:
+                # We compare sum of jaccard distances of candidate tweet, t1, to all other tweets (defined as t2 and looped)
+                total_dist = sum(self.jaccard_distance(t1.words, t2.words) for t2 in cluster_tweets) 
+                if total_dist < min_total_dist:
+                    min_total_dist = total_dist
+                    best_tweet = t1
+            
+            new_centroids.append(best_tweet)
+            
+        self.centroids = new_centroids
 class ExperimentRunner:
+    
