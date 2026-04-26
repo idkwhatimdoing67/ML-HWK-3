@@ -108,5 +108,35 @@ class KMeansClustering:
             new_centroids.append(best_tweet)
             
         self.centroids = new_centroids
+        
+    def fit(self, max_iterations=100):
+        # Loop for algorithm
+        
+        # Select initial centroids
+        self.centroid = random.sample(self.tweets, self.k)
+        
+        for _ in range(max_iterations):
+            changed = self.assign_clusters() # assigns tweets to clusters
+            
+            # Update centroids based on new clusters
+            old_centroid_ids = [c.tweet_id for c in self.centroids]
+            self.update_centroids()
+            new_centroid_ids = [c.tweet_id for c in self.centroids]
+            
+            # Stop if centroids don't change
+            if old_centroid_ids == new_centroid_ids:
+                break
+    
+    def calculate_sse(self):
+        # Computes sum of squared error
+        sse = 0
+        for i in range(self.k):
+            centroid_words = self.centroids[i].words
+            for tweet in self.clusters[i]:
+                dist = self.jaccard_distance(centroid_words, tweet.words)
+                sse += (dist ** 2)
+        return sse
+            
+            
 class ExperimentRunner:
     
