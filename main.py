@@ -65,5 +65,22 @@ class KMeansClustering:
         if union == 0:
             return 1.0
         return 1.0 - (intersection/union)
+    
+    def assign_clusters(self):
+        # Assigns each tweet to nearest centroid, will return true if assignments change
+        new_clusters = {i: [] for i in range(self.k)}
+        changed = False
+        
+        for tweet in self.tweets:
+            # Calc distance from tweet to every centroid
+            distances = [self.jaccard_distance(tweet.words, c.words) for c in self.centroids]
+            closest_index = distances.index(min(distances))
+            new_clusters[closest_index].append(tweet)
+        
+        if self.clusters != new_clusters:
+            changed = True
+            self.clusters = new_clusters
+        
+        return changed
 
 class ExperimentRunner:
