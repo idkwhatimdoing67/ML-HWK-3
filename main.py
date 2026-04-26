@@ -139,4 +139,31 @@ class KMeansClustering:
             
             
 class ExperimentRunner:
+    def __init__(self, k_values, tweets):
+        self.k_values = k_values
+        self.tweets = tweets
+        self.results = [] # Will store: (k, sse, cluster_size)
     
+    def run_experiment(self):
+        # Run k-means for each k in list
+        for k in self.k_values:
+            print(f"Running K-means for K={k}...")
+            
+            # Initialize/fit model
+            model = KMeansClustering(k, self.tweets)
+            model.fit()
+            
+            # Collect Metrics
+            sse = model.calculate_sse()
+            
+            # Get size of each cluster
+            cluster_sizes = {i + 1: len(model.clusters[i]) for i in range(k)}
+            
+            self.results.append({
+                'k': k,
+                'sse': sse,
+                'sizes': cluster_sizes
+            })
+    
+    def display_table(self):
+        

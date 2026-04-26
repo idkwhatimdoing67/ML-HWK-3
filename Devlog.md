@@ -69,4 +69,12 @@ update_centroids
 fit
 calc_sse
 
+Entry 5:
+Worked through writing the K-means class, finished the last few methods.  Once the final class is written I can work on testing/tweaking the mistakes I likely wrote into this.
+
+Final class to work on is the ExperimentRunner class:
+Vars: k_values (list), results(list)
+Methods: Init, run_experiment, display_table
+
+
 
